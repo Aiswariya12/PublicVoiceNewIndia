@@ -28,7 +28,8 @@ const queryClient = new QueryClient({
     queries: {
       staleTime: 1000 * 15,
       refetchOnWindowFocus: false,
-      retry: 1,
+      retry: 3,
+      retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 5000),
     },
   },
 });
@@ -118,6 +119,7 @@ function CivicPortalContent() {
     data: issues = [],
     isLoading: isIssuesLoading,
     error: issuesError,
+    refetch: refetchIssues,
   } = useQuery({
     queryKey: ['issues', selectedLocation?.id || null],
     queryFn: () => getAllIssuesApi({ locationId: selectedLocation?.id || null }),
@@ -222,9 +224,18 @@ function CivicPortalContent() {
                 />
 
                 {issuesError && (
-                  <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2.5">
-                    <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>{issuesError.message}</span>
+                  <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <AlertCircle className="w-4 h-4 shrink-0" />
+                      <span>{issuesError.message}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => refetchIssues()}
+                      className="shrink-0 h-7 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] cursor-pointer"
+                    >
+                      Retry
+                    </button>
                   </div>
                 )}
 
