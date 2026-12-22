@@ -21,16 +21,15 @@ import { trackIssueByCodeApi, getAllIssuesApi } from '../api/issues';
 import { STATUS_CONFIG, formatTimeAgo, ResolutionBadge } from '../utils/civicConfig';
 
 const EVENT_ICONS = {
-  ISSUE_REPORTED: { icon: Radio, color: 'text-orange-500 bg-orange-50 dark:bg-orange-950/40' },
-  ISSUE_VERIFIED: { icon: ShieldCheck, color: 'text-sky-500 bg-sky-50 dark:bg-sky-950/40' },
-  STATUS_CHANGED: { icon: Wrench, color: 'text-indigo-500 bg-indigo-50 dark:bg-indigo-950/40' },
-  ISSUE_RESOLVED: { icon: CheckCircle2, color: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40' },
-  COMMUNITY_ADOPTED: { icon: Users2, color: 'text-teal-500 bg-teal-50 dark:bg-teal-950/40' },
-  MEDIA_UPLOADED: { icon: Camera, color: 'text-purple-500 bg-purple-50 dark:bg-purple-950/40' },
-  COMMENT_ADDED: { icon: MessageCircle, color: 'text-blue-500 bg-blue-50 dark:bg-blue-950/40' },
+  ISSUE_REPORTED: { icon: Radio, color: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border border-blue-200/70 dark:border-blue-800/70' },
+  ISSUE_VERIFIED: { icon: ShieldCheck, color: 'text-sky-600 dark:text-sky-400 bg-sky-50 dark:bg-sky-950/50 border border-sky-200/70 dark:border-sky-800/70' },
+  STATUS_CHANGED: { icon: Wrench, color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/70' },
+  ISSUE_RESOLVED: { icon: CheckCircle2, color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/70' },
+  COMMUNITY_ADOPTED: { icon: Users2, color: 'text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/50 border border-teal-200/70 dark:border-teal-800/70' },
+  MEDIA_UPLOADED: { icon: Camera, color: 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700' },
+  COMMENT_ADDED: { icon: MessageCircle, color: 'text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 border border-blue-200/70 dark:border-blue-800/70' },
 };
 
-// Map India lat (6°–36°N) & lng (68°–97°E) to SVG viewBox (0..100, 0..100)
 function projectIndia(lat, lng) {
   const x = ((lng - 67) / (98 - 67)) * 88 + 6;
   const y = ((36 - lat) / (36 - 6)) * 86 + 7;
@@ -75,67 +74,70 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Radio className="w-6 h-6 text-emerald-500" />
-            <span>Live Civic Issue Tracker</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Real-time SSE event stream, reference ID lookup, and interactive India issue pin map
-          </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5">
+        <div className="flex items-start gap-3">
+          <span className="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70 shrink-0">
+            <Radio className="w-5 h-5" />
+          </span>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Live Civic Issue Tracker
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Real-time SSE event stream, reference ID lookup, and interactive India pin map
+            </p>
+          </div>
         </div>
 
         <div
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs font-bold border ${
+          className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-xl text-xs font-bold border shrink-0 self-start sm:self-center ${
             liveConnected
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-              : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70'
+              : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/70'
           }`}
         >
-          <span className="relative flex h-2.5 w-2.5">
+          <span className="relative flex h-2 w-2">
             {liveConnected && (
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
             )}
-            <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${liveConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+            <span className={`relative inline-flex rounded-full h-2 w-2 ${liveConnected ? 'bg-emerald-500' : 'bg-amber-500'}`} />
           </span>
-          <span>{liveConnected ? 'Live Stream Connected' : 'Reconnecting Stream...'}</span>
+          <span>{liveConnected ? 'Live Stream Connected' : 'Reconnecting...'}</span>
         </div>
       </div>
 
       {/* Reference ID Lookup Bar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-xs space-y-4">
-        <form onSubmit={handleTrack} className="flex flex-col sm:flex-row gap-2.5">
+      <div className="chrome-panel rounded-3xl p-5 sm:p-6 space-y-4">
+        <form onSubmit={handleTrack} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               type="text"
               value={refInput}
               onChange={(e) => setRefInput(e.target.value)}
               placeholder="Track by Issue Reference ID (e.g. PV-2026-0001 or numeric ID)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-orange-500/40 font-mono"
+              className="w-full h-11 pl-10 pr-4 rounded-2xl text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 font-mono"
             />
           </div>
           <button
             type="submit"
             disabled={trackLoading}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition-all disabled:opacity-60"
+            className="chrome-btn-primary h-11 inline-flex items-center justify-center gap-2 px-5 rounded-2xl text-xs font-bold shrink-0 cursor-pointer disabled:opacity-60"
           >
             {trackLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Activity className="w-4 h-4" />}
             <span>Track Live Status</span>
           </button>
         </form>
 
-        {/* Quick Reference Suggestions */}
         {issues.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span className="text-slate-400 font-semibold">Quick lookup:</span>
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="text-slate-500 dark:text-slate-400 font-semibold">Quick lookup:</span>
             {issues.slice(0, 5).map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setRefInput(item.issueCode)}
-                className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono hover:bg-orange-100 dark:hover:bg-orange-950/40 hover:text-orange-600 transition-colors"
+                className="num px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-mono font-semibold hover:bg-blue-50 dark:hover:bg-blue-950/50 hover:text-blue-700 dark:hover:text-blue-300 hover:border-blue-200 transition-colors cursor-pointer"
               >
                 {item.issueCode}
               </button>
@@ -144,57 +146,57 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
         )}
 
         {trackError && (
-          <div className="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 text-xs flex items-center gap-2">
+          <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{trackError}</span>
           </div>
         )}
 
         {tracked && (
-          <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 p-4 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
-              <div>
+          <div className="rounded-2xl bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/70 p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-orange-100 dark:bg-orange-950/50 text-orange-700 dark:text-orange-300">
+                  <span className="num font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70">
                     {tracked.issue.issueCode}
                   </span>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${STATUS_CONFIG[tracked.issue.status]?.color || 'bg-slate-500 text-white'}`}>
+                  <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${STATUS_CONFIG[tracked.issue.status]?.color || 'bg-slate-600 text-white'}`}>
                     {STATUS_CONFIG[tracked.issue.status]?.label || tracked.issue.status}
                   </span>
                   <ResolutionBadge source={tracked.issue.resolutionSource} compact />
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mt-1.5">
+                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
                   {tracked.issue.title}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-orange-500" />
-                  {tracked.issue.locationName}
-                  {tracked.issue.departmentName && ` • ${tracked.issue.departmentName}`}
+                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                  <span>{tracked.issue.locationName}</span>
+                  {tracked.issue.departmentName && <span>• {tracked.issue.departmentName}</span>}
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => onSelectIssue(tracked.issue)}
-                className="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold"
+                className="chrome-btn-metal shrink-0 h-9 px-3.5 rounded-xl text-xs font-bold cursor-pointer"
               >
                 Open Full Record
               </button>
             </div>
 
-            {/* Live Timeline Steps */}
-            <div className="space-y-2 border-l-2 border-orange-300 dark:border-orange-700 pl-4 ml-1.5">
+            <div className="space-y-3 border-l-2 border-blue-400/70 dark:border-blue-600/70 pl-4 ml-1.5">
               {tracked.timeline.map((t) => (
                 <div key={t.id} className="relative text-xs">
-                  <span className="w-2.5 h-2.5 rounded-full bg-orange-500 absolute -left-[22px] top-1 ring-4 ring-slate-50 dark:ring-slate-800" />
-                  <div className="flex flex-wrap items-center gap-2 font-semibold text-slate-800 dark:text-slate-100">
-                    <span>{t.actionType?.replace('_', ' ') || t.status}</span>
-                    <span className="text-[10px] font-mono text-slate-400">
+                  <span className="w-2.5 h-2.5 rounded-full bg-blue-600 absolute -left-[22px] top-1 ring-4 ring-slate-50 dark:ring-slate-800" />
+                  <div className="flex flex-wrap items-center gap-2 font-bold text-slate-900 dark:text-slate-100">
+                    <span>{t.actionType?.replace(/_/g, ' ') || t.status}</span>
+                    <span className="num text-[10px] font-mono text-slate-400 font-normal">
                       {new Date(t.timestamp).toLocaleString('en-IN')}
                     </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                    <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold">
                       {t.actionByName} ({t.actionByRole})
                     </span>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-400 mt-0.5">{t.notes}</p>
+                  <p className="text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">{t.notes}</p>
                 </div>
               ))}
             </div>
@@ -202,47 +204,44 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
         )}
       </div>
 
-      {/* Bottom Split Grid: Interactive India Issue Pin Map + Live SSE Event Feed */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {/* Bottom Split Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Coordinate Issue Map */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-xs space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="lg:col-span-7 chrome-panel rounded-3xl p-5 sm:p-6 flex flex-col space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-orange-500" />
-                Live Geo-Tagged Civic Issue Map
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <span>Geo-Tagged Civic Issue Map</span>
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Click any pin to inspect live status, department, and open in OpenStreetMap
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                Select any pin to inspect live status or open coordinates in OpenStreetMap
               </p>
             </div>
-            <div className="flex flex-wrap gap-2 text-[10px] font-bold">
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-amber-500" />Pending</span>
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />In Progress</span>
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-blue-500" />Govt Fixed</span>
-              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />Community</span>
+            <div className="flex flex-wrap gap-3 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-amber-500" />Pending</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />In Progress</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-blue-600" />Govt</span>
+              <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />Community</span>
             </div>
           </div>
 
-          <div className="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-linear-to-b from-sky-50 via-slate-50 to-emerald-50/40 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 overflow-hidden aspect-4/3">
+          <div className="relative flex-1 min-h-[340px] rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-linear-to-b from-sky-50/90 via-slate-50 to-blue-50/40 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 overflow-hidden">
             <svg viewBox="0 0 100 100" className="w-full h-full">
-              {/* Subtle lat/lng grid lines */}
               {[20, 40, 60, 80].map((v) => (
-                <g key={v} opacity="0.25">
+                <g key={v} opacity="0.22">
                   <line x1={v} y1="0" x2={v} y2="100" stroke="#64748b" strokeWidth="0.2" strokeDasharray="1,1" />
                   <line x1="0" y1={v} x2="100" y2={v} stroke="#64748b" strokeWidth="0.2" strokeDasharray="1,1" />
                 </g>
               ))}
-              {/* Stylized India silhouette contour */}
               <path
                 d="M 27 8 L 36 10 L 42 18 L 52 24 L 68 27 L 82 25 L 88 32 L 77 42 L 66 44 L 62 54 L 54 66 L 47 78 L 41 92 L 36 86 L 31 72 L 24 58 L 16 46 L 12 36 L 20 29 L 25 20 Z"
                 fill="currentColor"
-                className="text-orange-100/70 dark:text-slate-800/80"
-                stroke="#f97316"
+                className="text-blue-100/80 dark:text-slate-800/80"
+                stroke="#2563eb"
                 strokeOpacity="0.35"
-                strokeWidth="0.6"
+                strokeWidth="0.55"
               />
-              {/* Geo-located issue pins */}
               {geoIssues.map((iss) => {
                 const { x, y } = projectIndia(iss.latitude, iss.longitude);
                 const pinColor =
@@ -267,7 +266,7 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
                       </circle>
                     )}
                     <circle
-                      r={isSelected ? 2.4 : 1.7}
+                      r={isSelected ? 2.5 : 1.75}
                       fill={pinColor}
                       stroke="#ffffff"
                       strokeWidth="0.6"
@@ -278,30 +277,31 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
             </svg>
 
             {selectedPin && (
-              <div className="absolute bottom-3 left-3 right-3 p-3.5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200 dark:border-slate-700 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="chrome-panel absolute bottom-3 left-3 right-3 p-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-mono font-bold text-orange-600 dark:text-orange-400">{selectedPin.issueCode}</span>
+                    <span className="num font-mono font-bold text-blue-700 dark:text-blue-300">{selectedPin.issueCode}</span>
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${STATUS_CONFIG[selectedPin.status]?.badgeSoft}`}>
                       {STATUS_CONFIG[selectedPin.status]?.label}
                     </span>
                   </div>
-                  <p className="font-bold text-slate-900 dark:text-white truncate mt-0.5">{selectedPin.title}</p>
-                  <p className="text-[11px] text-slate-500 truncate">{selectedPin.locationName}</p>
+                  <p className="font-bold text-slate-900 dark:text-white truncate mt-1">{selectedPin.title}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{selectedPin.locationName}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <a
                     href={`https://www.openstreetmap.org/?mlat=${selectedPin.latitude}&mlon=${selectedPin.longitude}#map=14/${selectedPin.latitude}/${selectedPin.longitude}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-200"
+                    className="chrome-btn-metal h-8 inline-flex items-center gap-1 px-3 rounded-xl font-semibold"
                   >
                     <ExternalLink className="w-3 h-3" />
-                    OSM
+                    <span>OSM</span>
                   </a>
                   <button
+                    type="button"
                     onClick={() => onSelectIssue(selectedPin)}
-                    className="px-3 py-1.5 rounded-xl bg-orange-500 text-white font-bold hover:bg-orange-600"
+                    className="chrome-btn-primary h-8 px-3.5 rounded-xl font-bold cursor-pointer"
                   >
                     Details
                   </button>
@@ -312,18 +312,18 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
         </div>
 
         {/* Live SSE Event Feed */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-xs flex flex-col">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <Activity className="w-4 h-4 text-emerald-500" />
-              Real-Time Activity Stream
+        <div className="lg:col-span-5 chrome-panel rounded-3xl p-5 sm:p-6 flex flex-col">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
+              <Activity className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <span>Real-Time Activity Stream</span>
             </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500">
+            <span className="num text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">
               {liveEvents.length} events
             </span>
           </div>
 
-          <div className="flex-1 overflow-y-auto max-h-96 space-y-2.5 pr-1">
+          <div className="flex-1 overflow-y-auto max-h-[420px] space-y-2.5 pr-1">
             {liveEvents.length > 0 ? (
               liveEvents.map((ev) => {
                 const meta = EVENT_ICONS[ev.type] || EVENT_ICONS.STATUS_CHANGED;
@@ -331,16 +331,16 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
                 return (
                   <div
                     key={ev.id}
-                    className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 flex items-start gap-3"
+                    className="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/45 border border-slate-200/70 dark:border-slate-700/60 flex items-start gap-3"
                   >
-                    <div className={`p-2 rounded-xl shrink-0 ${meta.color}`}>
-                      <Icon className="w-3.5 h-3.5" />
+                    <div className={`w-8 h-8 rounded-xl shrink-0 flex items-center justify-center ${meta.color}`}>
+                      <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1 text-xs">
                       <p className="font-semibold text-slate-800 dark:text-slate-100 leading-snug">
                         {ev.message}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-400 mt-1 font-mono">
+                      <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-500 dark:text-slate-400 mt-1 font-mono">
                         <span>{ev.actorName}</span>
                         <span>•</span>
                         <span>{formatTimeAgo(ev.timestamp)}</span>
@@ -350,11 +350,11 @@ export function LiveTrackerView({ liveConnected, liveEvents, onSelectIssue }) {
                 );
               })
             ) : (
-              <div className="py-12 text-center text-xs text-slate-400 space-y-2">
-                <Clock className="w-7 h-7 mx-auto opacity-50" />
-                <p>Waiting for live civic updates...</p>
-                <p className="text-[11px]">
-                  Report, verify, comment, upload proof, or resolve any issue to watch it stream here instantaneously!
+              <div className="py-16 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
+                <Clock className="w-8 h-8 mx-auto opacity-45" />
+                <p className="font-semibold">Waiting for live civic updates...</p>
+                <p className="text-[11px] max-w-xs mx-auto leading-relaxed">
+                  Report, verify, comment, upload proof, or resolve any issue to see it stream here in real time.
                 </p>
               </div>
             )}

@@ -123,20 +123,25 @@ export function CommunityHubView({ selectedLocation, showToast, onOpenAuth }) {
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6"
     >
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-            <Users2 className="w-6 h-6 text-emerald-500" />
-            <span>Community Action & Adoption Hub</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            When government SLA lapses (15+ days), verified citizen groups can adopt and resolve issues with distinct attribution.
-          </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-5">
+        <div className="flex items-start gap-3">
+          <span className="p-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70 shrink-0">
+            <Users2 className="w-5 h-5" />
+          </span>
+          <div>
+            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Community Action & Adoption Hub
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              When government SLA lapses (15+ days), verified citizen groups adopt and resolve issues with distinct attribution.
+            </p>
+          </div>
         </div>
 
         <button
+          type="button"
           onClick={() => (isAuthenticated ? setShowGroupForm(!showGroupForm) : onOpenAuth())}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-all"
+          className="h-10 inline-flex items-center justify-center gap-1.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-all shrink-0 self-start sm:self-center cursor-pointer"
         >
           {showGroupForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           <span>{showGroupForm ? 'Cancel' : 'Register Community Group'}</span>
@@ -147,72 +152,96 @@ export function CommunityHubView({ selectedLocation, showToast, onOpenAuth }) {
       {showGroupForm && (
         <form
           onSubmit={handleCreateGroup}
-          className="bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 rounded-3xl p-5 shadow-xs grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+          className="chrome-panel rounded-3xl p-5 sm:p-6 border-l-4 border-l-emerald-500 grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
-          <input
-            required
-            value={groupName}
-            onChange={(e) => setGroupName(e.target.value)}
-            placeholder="Group / NGO Name *"
-            className="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-          />
-          <input
-            value={regNumber}
-            onChange={(e) => setRegNumber(e.target.value)}
-            placeholder="Registration Number (optional)"
-            className="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-          />
-          <select
-            value={groupLocId}
-            onChange={(e) => setGroupLocId(e.target.value)}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-          >
-            <option value="">Primary Location (All / Default)</option>
-            {locations.map((l) => (
-              <option key={l.id} value={l.id}>{l.name}, {l.district} ({l.pinCode})</option>
-            ))}
-          </select>
-          <input
-            type="number"
-            min="1"
-            value={volunteers}
-            onChange={(e) => setVolunteers(e.target.value)}
-            placeholder="Active Volunteers"
-            className="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-          />
-          <textarea
-            value={desc}
-            onChange={(e) => setDesc(e.target.value)}
-            placeholder="Mission & focus areas (e.g., school safety, cleanliness drives, solar lights)..."
-            rows={2}
-            className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white"
-          />
+          <div>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Group / NGO Name *
+            </label>
+            <input
+              required
+              value={groupName}
+              onChange={(e) => setGroupName(e.target.value)}
+              placeholder="e.g. Green Odisha Volunteers"
+              className="w-full h-10 px-3.5 rounded-xl text-xs text-slate-900 dark:text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Registration Number
+            </label>
+            <input
+              value={regNumber}
+              onChange={(e) => setRegNumber(e.target.value)}
+              placeholder="Optional society / NGO reg ID"
+              className="w-full h-10 px-3.5 rounded-xl text-xs text-slate-900 dark:text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Primary Location
+            </label>
+            <select
+              value={groupLocId}
+              onChange={(e) => setGroupLocId(e.target.value)}
+              className="w-full h-10 px-3.5 rounded-xl text-xs text-slate-900 dark:text-white"
+            >
+              <option value="">All / Default</option>
+              {locations.map((l) => (
+                <option key={l.id} value={l.id}>{l.name}, {l.district} ({l.pinCode})</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Active Volunteers
+            </label>
+            <input
+              type="number"
+              min="1"
+              value={volunteers}
+              onChange={(e) => setVolunteers(e.target.value)}
+              className="w-full h-10 px-3.5 rounded-xl text-xs text-slate-900 dark:text-white num"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">
+              Mission & Focus Areas
+            </label>
+            <textarea
+              value={desc}
+              onChange={(e) => setDesc(e.target.value)}
+              placeholder="Describe focus areas (e.g., school safety, cleanliness drives, solar lights)..."
+              rows={2}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs text-slate-900 dark:text-white"
+            />
+          </div>
           <div className="sm:col-span-2 flex justify-end">
             <button
               type="submit"
               disabled={createGroupMut.isPending}
-              className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+              className="h-10 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               {createGroupMut.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-              Submit Group Registration
+              <span>Submit Registration</span>
             </button>
           </div>
         </form>
       )}
 
       {/* SLA-Eligible Issues Waiting for Adoption */}
-      <section className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-            <Clock className="w-4 h-4 text-amber-500" />
-            Issues Eligible for Community Adoption (15+ days open)
+      <section className="space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-2">
+            <Clock className="w-4 h-4 text-amber-500 shrink-0" />
+            <span>Issues Eligible for Community Adoption (15+ days open)</span>
           </h2>
 
           {groups.length > 0 && (
             <select
               value={selectedGroupId || groups[0]?.id || ''}
               onChange={(e) => setSelectedGroupId(e.target.value)}
-              className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold"
+              className="h-9 px-3 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 self-start sm:self-center"
             >
               {groups.map((g) => (
                 <option key={g.id} value={g.id}>Adopt as: {g.name}</option>
@@ -226,22 +255,22 @@ export function CommunityHubView({ selectedLocation, showToast, onOpenAuth }) {
             {eligibleIssues.map((iss) => (
               <div
                 key={iss.id}
-                className="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800/60 rounded-3xl p-5 shadow-xs flex flex-col justify-between gap-3"
+                className="chrome-panel chrome-card-hover rounded-3xl p-5 border-l-4 border-l-amber-500 flex flex-col justify-between gap-4 h-full"
               >
-                <div>
+                <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-orange-600 dark:text-orange-400">
+                    <span className="num font-mono text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/50 border border-blue-200/70 dark:border-blue-800/70 px-2 py-0.5 rounded-md">
                       {iss.issueCode}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                    <span className="num px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70">
                       Open {iss.daysOpen} days
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1.5">{iss.title}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">{iss.description}</p>
-                  <p className="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-orange-500" />
-                    {iss.locationName}
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">{iss.title}</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">{iss.description}</p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pt-1">
+                    <MapPin className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+                    <span>{iss.locationName}</span>
                   </p>
                 </div>
 
@@ -255,7 +284,7 @@ export function CommunityHubView({ selectedLocation, showToast, onOpenAuth }) {
                       groupId: selectedGroupId || groups[0]?.id,
                     });
                   }}
-                  className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
+                  className="w-full h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <HeartHandshake className="w-4 h-4" />
                   <span>Adopt & Mobilize Volunteers</span>
@@ -264,42 +293,41 @@ export function CommunityHubView({ selectedLocation, showToast, onOpenAuth }) {
             ))}
           </div>
         ) : (
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
-            All active issues in this filter are within the 15-day government SLA or already adopted!
+          <div className="chrome-panel p-8 rounded-3xl text-center text-xs text-slate-500 dark:text-slate-400">
+            All active issues in this view are within the 15-day government SLA or already adopted.
           </div>
         )}
       </section>
 
       {/* Registered Groups + Adopted Projects Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="space-y-3">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <div className="space-y-3.5">
+          <h2 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
             Registered Community Groups ({groups.length})
           </h2>
           {groupsLoading ? (
-            <div className="h-32 rounded-3xl bg-slate-200 dark:bg-slate-800 animate-pulse" />
+            <div className="h-36 rounded-3xl chrome-panel animate-pulse" />
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               {groups.map((g) => (
-                <div
-                  key={g.id}
-                  className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 shadow-xs space-y-2"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
+                <div key={g.id} className="chrome-panel rounded-3xl p-5 space-y-2.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
                       <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                        {g.name}
-                        {g.verified && <ShieldCheck className="w-4 h-4 text-emerald-500" />}
+                        <span className="truncate">{g.name}</span>
+                        {g.verified && <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />}
                       </h3>
-                      <p className="text-[11px] text-slate-500">{g.locationName} • Reg: {g.registrationNumber || 'Citizen Group'}</p>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        {g.locationName} • Reg: {g.registrationNumber || 'Citizen Group'}
+                      </p>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                    <span className="num px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70 shrink-0">
                       {g.activeVolunteers} volunteers
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">{g.description}</p>
-                  <div className="flex gap-4 text-[11px] font-mono text-slate-500 pt-1 border-t border-slate-100 dark:border-slate-800">
-                    <span>Adopted: <strong>{g.adoptedProjects}</strong></span>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{g.description}</p>
+                  <div className="num flex items-center gap-5 text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80">
+                    <span>Adopted: <strong className="text-slate-800 dark:text-slate-200">{g.adoptedProjects}</strong></span>
                     <span>Completed: <strong className="text-emerald-600 dark:text-emerald-400">{g.completedProjects}</strong></span>
                   </div>
                 </div>
@@ -308,39 +336,41 @@ export function CommunityHubView({ selectedLocation, showToast, onOpenAuth }) {
           )}
         </div>
 
-        <div className="space-y-3">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+        <div className="space-y-3.5">
+          <h2 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
             Community Drives & Impact ({projects.length})
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             {projects.map((p) => (
-              <div
-                key={p.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 shadow-xs space-y-2"
-              >
+              <div key={p.id} className="chrome-panel rounded-3xl p-5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  <span className="num font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400">
                     {p.issueCode}
                   </span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                    p.status === 'VERIFIED_COMPLETE'
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-                  }`}>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      p.status === 'VERIFIED_COMPLETE'
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/70'
+                    }`}
+                  >
                     {p.status.replace(/_/g, ' ')}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">{p.issueTitle}</h3>
-                <p className="text-xs text-slate-500">{p.groupName} • {p.volunteerCount} volunteers • {p.locationName}</p>
-                {p.progressNotes && <p className="text-xs text-slate-600 dark:text-slate-400">{p.progressNotes}</p>}
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">{p.issueTitle}</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {p.groupName} • {p.volunteerCount} volunteers • {p.locationName}
+                </p>
+                {p.progressNotes && <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{p.progressNotes}</p>}
                 {p.status !== 'VERIFIED_COMPLETE' && (
                   <button
+                    type="button"
                     disabled={completeMut.isPending}
                     onClick={() => (isAuthenticated ? completeMut.mutate(p.id) : onOpenAuth())}
-                    className="mt-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                    className="mt-1 h-9 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Mark Community-Resolved
+                    <span>Mark Community-Resolved</span>
                   </button>
                 )}
               </div>
