@@ -4,12 +4,8 @@ import {
   MapPin, 
   Calendar, 
   User, 
-  CheckCircle2, 
-  Clock, 
-  AlertCircle, 
   ChevronRight, 
   Wrench, 
-  Sparkles, 
   Building,
   Users
 } from 'lucide-react';

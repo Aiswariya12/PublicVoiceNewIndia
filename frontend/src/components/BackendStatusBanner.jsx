@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Server, Activity, RefreshCw, ChevronDown, ChevronUp, Terminal } from 'lucide-react';
 import { pingBackend, BACKEND_STATE } from '../api/client';
@@ -9,22 +9,33 @@ export function BackendStatusBanner() {
   const [checking, setChecking] = useState(false);
   const [expanded, setExpanded] = useState(false);
 
-  const checkStatus = async () => {
+  const checkStatus = useCallback(async () => {
     setChecking(true);
     const live = await pingBackend();
     setIsLive(live);
     setLatency(BACKEND_STATE.latency);
     setChecking(false);
-  };
+  }, []);
 
   useEffect(() => {
-    checkStatus();
-    const interval = setInterval(checkStatus, 25000);
-    return () => clearInterval(interval);
+    let active = true;
+    const run = async () => {
+      const live = await pingBackend();
+      if (active) {
+        setIsLive(live);
+        setLatency(BACKEND_STATE.latency);
+      }
+    };
+    run();
+    const interval = setInterval(run, 25000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
   }, []);
 
   return (
-    <div className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs font-mono transition-colors">
+    <div className="chrome-status-strip text-xs font-mono transition-colors relative z-30">
       <div className="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
@@ -47,8 +58,8 @@ export function BackendStatusBanner() {
                 {latency && <span className="text-slate-500 font-normal">({latency}ms)</span>}
               </span>
             ) : (
-              <span className="text-amber-600 dark:text-amber-400 font-medium">
-                Offline Sandbox (Live at port 8081)
+              <span className="text-rose-600 dark:text-rose-400 font-semibold">
+                Backend Offline — Start Spring Boot on port 8081
               </span>
             )}
           </div>
@@ -56,7 +67,7 @@ export function BackendStatusBanner() {
           <button
             onClick={checkStatus}
             disabled={checking}
-            className="flex items-center gap-1 px-2 py-0.5 rounded bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors border border-slate-300 dark:border-slate-700 text-[11px] shadow-2xs"
+            className="chrome-btn-metal flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-bold"
             title="Ping backend"
           >
             <RefreshCw className={`w-3 h-3 ${checking ? 'animate-spin text-orange-500' : ''}`} />
@@ -94,19 +105,19 @@ export function BackendStatusBanner() {
                 <div className="text-slate-600 dark:text-slate-400 space-y-0.5 font-mono text-[11px]">
                   <div>Port: 8081 (Spring Boot 3.3.4)</div>
                   <div>Security: JWT Bearer stateless filter</div>
-                  <div>CORS: http://localhost:5173</div>
+                  <div>Live Stream: SSE /api/live/stream</div>
                 </div>
               </div>
 
               <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200 mb-1">
                   <Activity className="w-4 h-4 text-emerald-500" />
-                  TanStack Sync Engine
+                  Live Data Sync
                 </div>
                 <div className="text-slate-600 dark:text-slate-400 space-y-0.5 text-[11px]">
-                  <div>Live query caching & mutations</div>
-                  <div>Optimistic local persistence active</div>
-                  <div>Automatic synchronization on reconnect</div>
+                  <div>Direct PostgreSQL-backed REST API</div>
+                  <div>Real-time EventSource invalidation</div>
+                  <div>Canonical LGD & GPS location lookup</div>
                 </div>
               </div>
 
@@ -119,7 +130,7 @@ export function BackendStatusBanner() {
                   mvnw spring-boot:run
                 </div>
                 <p className="text-[10px] text-slate-500 mt-1">
-                  Target database: postgresql://localhost:5432/publicvoice_db
+                  Configured via env vars for Railway / Docker
                 </p>
               </div>
             </div>

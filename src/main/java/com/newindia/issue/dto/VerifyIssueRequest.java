@@ -1,5 +1,11 @@
 package com.newindia.issue.dto;
 
-public record VerifyIssueRequest() {
+import com.newindia.issue.IssuePriority;
 
-}
+public record VerifyIssueRequest(
+    Boolean verified,
+    String notes,
+    Long departmentId,
+    IssuePriority priority,
+    Boolean evidenceRecordVerified
+) {}

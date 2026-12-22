@@ -12,7 +12,19 @@ public class Department {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String name; // e.g., "Public Works Department"
+    private String name;
+
+    @Column(unique = true)
+    private String code;
+
+    private String description;
+
+    private String nodalOfficer;
 
     private String contactEmail;
+
+    private String contactPhone;
+
+    @Builder.Default
+    private Integer slaHours = 72;
 }

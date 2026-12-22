@@ -1,76 +1,47 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Home, Search, PlusSquare, BarChart2, User } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { Home, Radio, PlusSquare, Users2, BarChart2 } from 'lucide-react';
 
-export function MobileBottomBar({ activeTab, setActiveTab, onOpenCreateModal, onOpenAuthModal }) {
-  const { user, isAuthenticated } = useAuth();
+export function MobileBottomBar({ activeTab, setActiveTab, onOpenCreateModal, liveConnected }) {
+  const itemClass = (id) =>
+    `flex flex-col items-center justify-center w-14 h-12 rounded-xl transition-all ${
+      activeTab === id ? 'text-orange-600 dark:text-orange-400 font-bold' : 'text-slate-500 dark:text-slate-400'
+    }`;
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 md:hidden transition-colors shadow-lg">
-      <div className="flex items-center justify-around h-15 px-2">
-        
-        {/* Home / Feed */}
-        <button
-          onClick={() => setActiveTab('feed')}
-          className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all ${
-            activeTab === 'feed'
-              ? 'text-orange-600 dark:text-orange-400 font-bold'
-              : 'text-slate-500 dark:text-slate-400'
-          }`}
-        >
-          <Home className="w-6 h-6" />
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 md:hidden shadow-lg">
+      <div className="flex items-center justify-around h-16 px-1">
+        <button onClick={() => setActiveTab('feed')} className={itemClass('feed')}>
+          <Home className="w-5 h-5" />
           <span className="text-[10px] mt-0.5">Feed</span>
         </button>
 
-        {/* Explore / Search */}
-        <button
-          onClick={() => {
-            setActiveTab('feed');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            const searchInput = document.getElementById('instagram-search-input');
-            if (searchInput) searchInput.focus();
-          }}
-          className="flex flex-col items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400"
-        >
-          <Search className="w-6 h-6" />
-          <span className="text-[10px] mt-0.5">Explore</span>
+        <button onClick={() => setActiveTab('live')} className={itemClass('live')}>
+          <div className="relative">
+            <Radio className="w-5 h-5" />
+            <span className={`absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full ${liveConnected ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+          </div>
+          <span className="text-[10px] mt-0.5">Live</span>
         </button>
 
-        {/* Center + Post Button */}
         <motion.button
           whileTap={{ scale: 0.9 }}
           onClick={onOpenCreateModal}
-          className="flex items-center justify-center w-11 h-11 rounded-2xl bg-linear-to-tr from-amber-500 via-orange-500 to-emerald-500 text-white shadow-md shadow-orange-500/30"
-          title="Report Civic Grievance"
+          className="chrome-btn-primary flex items-center justify-center w-11 h-11 rounded-2xl"
+          title="Report Civic Issue"
         >
-          <PlusSquare className="w-6 h-6" />
+          <PlusSquare className="w-5 h-5" />
         </motion.button>
 
-        {/* Analytics */}
-        <button
-          onClick={() => setActiveTab('analytics')}
-          className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition-all ${
-            activeTab === 'analytics'
-              ? 'text-orange-600 dark:text-orange-400 font-bold'
-              : 'text-slate-500 dark:text-slate-400'
-          }`}
-        >
-          <BarChart2 className="w-6 h-6" />
+        <button onClick={() => setActiveTab('community')} className={itemClass('community')}>
+          <Users2 className="w-5 h-5" />
+          <span className="text-[10px] mt-0.5">Community</span>
+        </button>
+
+        <button onClick={() => setActiveTab('analytics')} className={itemClass('analytics')}>
+          <BarChart2 className="w-5 h-5" />
           <span className="text-[10px] mt-0.5">Analytics</span>
         </button>
-
-        {/* Profile */}
-        <button
-          onClick={onOpenAuthModal}
-          className="flex flex-col items-center justify-center w-12 h-12 rounded-xl text-slate-500 dark:text-slate-400"
-        >
-          <div className="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-xs font-bold text-slate-800 dark:text-white border border-slate-300 dark:border-slate-600">
-            {user?.fullName?.charAt(0) || <User className="w-3.5 h-3.5" />}
-          </div>
-          <span className="text-[10px] mt-0.5">Profile</span>
-        </button>
-
       </div>
     </nav>
   );

@@ -5,4 +5,7 @@ import java.util.List;
 
 public interface IssueMediaRepository extends JpaRepository<IssueMedia, Long> {
     List<IssueMedia> findByIssueId(Long issueId);
+    List<IssueMedia> findByIssueIdOrderByUploadedAtDesc(Long issueId);
+    boolean existsByFileHashAndIssueIdNot(String fileHash, Long issueId);
+    long countByIssueId(Long issueId);
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   LogIn, 
   UserPlus, 
@@ -15,12 +15,10 @@ import {
   Moon, 
   MapPin, 
   CheckCircle2, 
-  Clock, 
   AlertCircle,
   Loader2,
   Heart,
-  MessageCircle,
-  Share2
+  MessageCircle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { BackendStatusBanner } from './BackendStatusBanner';

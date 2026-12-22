@@ -1,9 +1,50 @@
 package com.newindia.issue.dto;
+
 import com.newindia.issue.*;
 import java.time.LocalDateTime;
 
 public record IssueResponse(
-    Long id, String title, String description, IssueCategory category,
-    IssueStatus status, ResolutionSource resolutionSource, 
-    String locationName, String reporterName, LocalDateTime reportedAt
+    Long id,
+    String issueCode,
+    String title,
+    String description,
+    IssueCategory category,
+    IssueStatus status,
+    ResolutionSource resolutionSource,
+    IssuePriority priority,
+    Long locationId,
+    String locationName,
+    String locationBlock,
+    String locationDistrict,
+    String locationState,
+    String locationLgdCode,
+    String pinCode,
+    Double latitude,
+    Double longitude,
+    String reporterName,
+    Long departmentId,
+    String departmentName,
+    String verifiedByName,
+    LocalDateTime verifiedAt,
+    String resolvedByName,
+    LocalDateTime resolvedAt,
+    String resolutionNotes,
+    Integer supportCount,
+    Boolean supportedByMe,
+    Long commentCount,
+    Long mediaCount,
+    String beforePhotoUrl,
+    String afterPhotoUrl,
+    String aiCategorySuggestion,
+    String aiDuplicateWarning,
+    Boolean aiSuspiciousFlag,
+    String aiSuspiciousReason,
+    Long adoptedByGroupId,
+    String adoptedByGroupName,
+    Boolean slaEligibleForAdoption,
+    Long daysOpen,
+    String administrationLabel,
+    String tenurePeriod,
+    Boolean evidenceRecordVerified,
+    LocalDateTime reportedAt
 ) {}

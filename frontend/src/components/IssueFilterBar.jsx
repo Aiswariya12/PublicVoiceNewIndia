@@ -1,6 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpDown, X, Sparkles } from 'lucide-react';
+import { ArrowUpDown, X } from 'lucide-react';
 
 const STATUS_OPTIONS = [
   { id: 'ALL', label: 'All Feeds' },
