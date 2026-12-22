@@ -58,10 +58,12 @@ export function Navbar({
           className="flex items-center gap-3 text-left cursor-pointer select-none shrink-0"
           onClick={() => setActiveTab('feed')}
         >
-          <div className="w-10 h-10 rounded-xl chrome-logo-bezel p-[2px]">
-            <div className="w-full h-full bg-linear-to-b from-white to-slate-100 dark:from-slate-800 dark:to-slate-950 rounded-[10px] flex items-center justify-center shadow-inner">
-              <span className="text-sm font-black chrome-brand-text tracking-tight">PV</span>
-            </div>
+          <div className="w-10 h-10 rounded-xl chrome-logo-bezel p-[2px] overflow-hidden shrink-0">
+            <img
+              src="/logo.png"
+              alt="PublicVoice NewIndia"
+              className="w-full h-full object-cover rounded-[10px]"
+            />
           </div>
           <div className="hidden sm:block leading-tight">
             <span className="font-extrabold text-[15px] tracking-tight chrome-brand-text flex items-center gap-1.5">
