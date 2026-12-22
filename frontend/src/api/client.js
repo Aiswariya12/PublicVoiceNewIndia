@@ -56,7 +56,12 @@ export async function request(endpoint, options = {}) {
     });
   } catch {
     BACKEND_STATE.isLive = false;
-    const err = new Error('Cannot reach Spring Boot backend at port 8081. Please make sure the server is running.');
+    const isLocal = !BASE_URL || BASE_URL.includes('localhost') || BASE_URL.includes('127.0.0.1');
+    const err = new Error(
+      isLocal
+        ? 'Cannot reach the API server. Please make sure the backend is running.'
+        : 'Server is restarting or temporarily unreachable. Please retry in a few seconds.'
+    );
     err.isNetworkError = true;
     throw err;
   }
