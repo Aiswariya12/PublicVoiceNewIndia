@@ -169,26 +169,30 @@ export function CreateIssueModal({ isOpen, onClose, showToast, defaultLocation }
       />
 
       <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 18 }}
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 18 }}
-        className="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-10 overflow-hidden"
+        exit={{ opacity: 0, scale: 0.96, y: 16 }}
+        className="chrome-panel relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl z-10 overflow-hidden"
       >
-        <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-950/50">
+        <div className="p-5 border-b border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-orange-100 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/70 flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">
                 Report a Civic Issue
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 Canonical location • AI duplicate check • Live department routing
               </p>
             </div>
           </div>
-          <button onClick={resetAndClose} className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button
+            type="button"
+            onClick={resetAndClose}
+            className="w-8 h-8 inline-flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+          >
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -263,10 +267,10 @@ export function CreateIssueModal({ isOpen, onClose, showToast, defaultLocation }
                       type="button"
                       key={key}
                       onClick={() => setCategory(key)}
-                      className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-all ${
+                      className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
                         active
-                          ? 'bg-orange-500 text-white border-orange-500 shadow-xs'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                          ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                          : 'bg-slate-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-300'
                       }`}
                     >
                       {meta.emoji} {meta.label}
@@ -329,15 +333,15 @@ export function CreateIssueModal({ isOpen, onClose, showToast, defaultLocation }
             ) : (
               <div className="space-y-2">
                 <div className="relative">
-                  <Search className="w-4 h-4 absolute left-3.5 top-2.5 text-slate-400" />
+                  <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   <input
                     type="text"
                     value={locSearch}
                     onChange={(e) => setLocSearch(e.target.value)}
                     placeholder="Search PIN, village, city, or alias (e.g. Berhampur → Brahmapur)..."
-                    className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"
+                    className="w-full h-10 pl-10 pr-9 rounded-xl text-xs"
                   />
-                  {locLoading && <Loader2 className="w-4 h-4 absolute right-3 top-2.5 animate-spin text-orange-500" />}
+                  {locLoading && <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-blue-600" />}
                 </div>
                 <div className="max-h-36 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-800">
                   {locations.map((loc) => (
@@ -400,14 +404,14 @@ export function CreateIssueModal({ isOpen, onClose, showToast, defaultLocation }
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3">
-            <button type="button" onClick={resetAndClose} className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <div className="pt-4 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-end gap-2.5">
+            <button type="button" onClick={resetAndClose} className="chrome-btn-metal h-10 px-4 rounded-xl text-xs font-bold cursor-pointer">
               Cancel
             </button>
             <button
               type="submit"
               disabled={createMutation.isPending}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-linear-to-r from-orange-500 to-amber-600 text-white font-bold text-xs shadow-md disabled:opacity-50"
+              className="chrome-btn-primary h-10 inline-flex items-center gap-2 px-5 rounded-xl font-bold text-xs cursor-pointer disabled:opacity-50"
             >
               {createMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
               <span>{createMutation.isPending ? 'Submitting...' : 'Submit Grievance'}</span>

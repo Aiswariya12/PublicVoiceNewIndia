@@ -190,7 +190,7 @@ function CivicPortalContent() {
       )}
 
       {/* Global Canonical Location Selector */}
-      <div className="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-5">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <LocationSelectorBar
           selectedLocation={selectedLocation}
           onSelectLocation={(loc) => setSelectedLocation(loc)}
@@ -198,7 +198,7 @@ function CivicPortalContent() {
         />
       </div>
 
-      <main className="flex-1 w-full pb-24 md:pb-12">
+      <main className="flex-1 w-full pb-24 md:pb-14">
         <AnimatePresence mode="wait">
           {activeTab === 'feed' && (
             <motion.div
@@ -206,9 +206,9 @@ function CivicPortalContent() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 flex items-start justify-center gap-8"
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row items-stretch lg:items-start justify-between gap-6 lg:gap-8"
             >
-              <div className="w-full max-w-2xl space-y-5">
+              <div className="flex-1 min-w-0 space-y-6">
                 <StatsSummary selectedLocation={selectedLocation} />
 
                 <IssueFilterBar
@@ -225,16 +225,16 @@ function CivicPortalContent() {
                 />
 
                 {issuesError && (
-                  <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
+                  <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2.5">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{issuesError.message}</span>
                   </div>
                 )}
 
                 {isIssuesLoading ? (
-                  <div className="space-y-4">
+                  <div className="space-y-5">
                     {[1, 2, 3].map((i) => (
-                      <div key={i} className="h-56 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 animate-pulse" />
+                      <div key={i} className="h-60 rounded-3xl chrome-panel animate-pulse" />
                     ))}
                   </div>
                 ) : filteredIssues.length > 0 ? (
@@ -253,17 +253,19 @@ function CivicPortalContent() {
                     </AnimatePresence>
                   </div>
                 ) : (
-                  <div className="text-center py-14 px-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-950/40 text-orange-600 flex items-center justify-center mx-auto mb-3">
+                  <div className="chrome-panel text-center py-16 px-6 rounded-3xl">
+                    <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/70 flex items-center justify-center mx-auto mb-3.5">
                       <Inbox className="w-6 h-6" />
                     </div>
-                    <h3 className="text-base font-bold mb-1">No matching civic issues</h3>
-                    <p className="text-xs text-slate-500 mb-4">Try clearing your filters or switching to All India.</p>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">No matching civic issues</h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">Try clearing your filters or switching to All India.</p>
                     <button
+                      type="button"
                       onClick={handleOpenCreate}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold"
+                      className="chrome-btn-primary inline-flex items-center gap-1.5 h-10 px-4 rounded-xl text-xs font-bold cursor-pointer"
                     >
-                      <PlusSquare className="w-4 h-4" /> Report Issue
+                      <PlusSquare className="w-4 h-4" />
+                      <span>Report Issue</span>
                     </button>
                   </div>
                 )}
