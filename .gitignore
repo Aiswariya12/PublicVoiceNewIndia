@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Environment & Uploads ###
+.env
+.env.*
+!.env.example
+uploads/
+frontend/node_modules/
+frontend/dist/

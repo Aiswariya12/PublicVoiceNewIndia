@@ -18,16 +18,24 @@ public class IssueTimeline {
     private Issue issue;
 
     @Enumerated(EnumType.STRING)
-    private IssueStatus status; // What the status became
+    private IssueStatus previousStatus;
 
-    private String notes; // e.g., "Verified by officer"
+    @Enumerated(EnumType.STRING)
+    private IssueStatus status;
+
+    private String actionType; // REPORTED, VERIFIED, STATUS_CHANGED, RESOLVED, COMMUNITY_ADOPTED, MEDIA_UPLOADED, COMMENT_ADDED, REJECTED
+
+    @Column(length = 1000)
+    private String notes;
 
     @ManyToOne
     @JoinColumn(name = "action_by")
-    private User actionBy; // Who did it
+    private User actionBy;
 
     private LocalDateTime timestamp;
 
     @PrePersist
-    protected void onCreate() { timestamp = LocalDateTime.now(); }
+    protected void onCreate() {
+        if (timestamp == null) timestamp = LocalDateTime.now();
+    }
 }

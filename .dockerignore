@@ -1,0 +1,16 @@
+.git
+.gitignore
+frontend
+target
+uploads
+.env
+.env.*
+!.env.example
+.settings
+.project
+.classpath
+.factorypath
+.vscode
+.idea
+*.md
+!README.md

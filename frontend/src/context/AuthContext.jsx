@@ -1,63 +1,73 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+/* oxlint-disable react/only-export-components */
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { loginApi, registerApi, getMeApi } from '../api/auth';
 
 const AuthContext = createContext(null);
 
+export const DEMO_ACCOUNTS = {
+  CITIZEN: { email: 'citizen@newindia.gov.in', password: 'password123', name: 'Aarav Sharma' },
+  OFFICER: { email: 'officer.pwd@newindia.gov.in', password: 'password123', name: 'Rajesh Verma (PWD)' },
+  VERIFIER: { email: 'verifier.zone1@newindia.gov.in', password: 'password123', name: 'Kavita Singh' },
+  COMMUNITY: { email: 'community@newindia.gov.in', password: 'password123', name: 'Green Odisha Volunteers' },
+  ADMIN: { email: 'admin@newindia.gov.in', password: 'password123', name: 'Administrator' },
+};
+
 export function AuthProvider({ children }) {
-  // First visit is logged out so Login page is shown first
   const [token, setToken] = useState(() => localStorage.getItem('pvi_token') || null);
   const [user, setUser] = useState(() => {
-    const savedToken = localStorage.getItem('pvi_token');
-    if (!savedToken) return null;
-    const role = localStorage.getItem('pvi_active_role') || 'CITIZEN';
-    const email = localStorage.getItem('pvi_user_email') || 'citizen@newindia.gov.in';
-    const name = localStorage.getItem('pvi_user_name') || 'Dr. Ashis Kumar';
-    return {
-      id: 101,
-      fullName: name,
-      email: email,
-      role: role,
-      createdAt: '2026-01-15T10:00:00',
-    };
+    try {
+      const saved = localStorage.getItem('pvi_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
   });
   const [isLoading, setIsLoading] = useState(false);
 
-  // Sync profile if token is present
-  useEffect(() => {
-    if (token) {
-      getMeApi()
-        .then((profile) => {
-          if (profile && profile.email) {
-            setUser((prev) => ({ ...prev, ...profile }));
-          }
-        })
-        .catch(() => {
-          // Keep existing user if offline
-        });
+  const fetchAndSaveProfile = useCallback(async () => {
+    const profile = await getMeApi();
+    if (profile && profile.email) {
+      setUser(profile);
+      localStorage.setItem('pvi_user', JSON.stringify(profile));
+      return profile;
     }
+    return null;
+  }, []);
+
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    getMeApi()
+      .then((profile) => {
+        if (active && profile && profile.email) {
+          setUser(profile);
+          localStorage.setItem('pvi_user', JSON.stringify(profile));
+        }
+      })
+      .catch((err) => {
+        if (active && (err.status === 401 || err.status === 403)) {
+          setToken(null);
+          setUser(null);
+          localStorage.removeItem('pvi_token');
+          localStorage.removeItem('pvi_user');
+        }
+      });
+    return () => {
+      active = false;
+    };
   }, [token]);
 
   const login = async (email, password) => {
     setIsLoading(true);
     try {
       const res = await loginApi({ email, password });
-      if (res.token) {
-        setToken(res.token);
+      if (res?.token) {
         localStorage.setItem('pvi_token', res.token);
-        localStorage.setItem('pvi_user_email', email);
-        const nameGuess = email.split('@')[0].replace(/[._]/g, ' ');
-        const formattedName = nameGuess.charAt(0).toUpperCase() + nameGuess.slice(1);
-        localStorage.setItem('pvi_user_name', formattedName);
-        setUser({
-          id: 101,
-          email,
-          fullName: formattedName,
-          role: localStorage.getItem('pvi_active_role') || 'CITIZEN',
-          createdAt: new Date().toISOString(),
-        });
-        return { success: true };
+        setToken(res.token);
+        const profile = await fetchAndSaveProfile();
+        return { success: true, user: profile };
       }
-      return { success: false, error: 'No token returned' };
+      return { success: false, error: 'No authentication token returned' };
     } catch (err) {
       return { success: false, error: err.message || 'Login failed' };
     } finally {
@@ -69,21 +79,13 @@ export function AuthProvider({ children }) {
     setIsLoading(true);
     try {
       const res = await registerApi({ fullName, email, password });
-      if (res.token) {
-        setToken(res.token);
+      if (res?.token) {
         localStorage.setItem('pvi_token', res.token);
-        localStorage.setItem('pvi_user_email', email);
-        localStorage.setItem('pvi_user_name', fullName);
-        setUser({
-          id: Date.now(),
-          fullName,
-          email,
-          role: 'CITIZEN',
-          createdAt: new Date().toISOString(),
-        });
-        return { success: true };
+        setToken(res.token);
+        const profile = await fetchAndSaveProfile();
+        return { success: true, user: profile };
       }
-      return { success: false, error: 'No token returned' };
+      return { success: false, error: 'No authentication token returned' };
     } catch (err) {
       return { success: false, error: err.message || 'Registration failed' };
     } finally {
@@ -91,32 +93,21 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const loginWithDemo = (role, email, name) => {
-    const fakeToken = btoa(JSON.stringify({ sub: email, role, exp: Date.now() + 86400000 }));
-    const tokenStr = `eyJhbGciOiJIUzI1NiJ9.${fakeToken}.mockSignature`;
-    setToken(tokenStr);
-    localStorage.setItem('pvi_token', tokenStr);
-    localStorage.setItem('pvi_active_role', role);
-    localStorage.setItem('pvi_user_email', email);
-    localStorage.setItem('pvi_user_name', name);
-    setUser({
-      id: Date.now(),
-      fullName: name,
-      email: email,
-      role: role,
-      createdAt: new Date().toISOString(),
-    });
+  const loginWithDemo = async (role) => {
+    const acc = DEMO_ACCOUNTS[role];
+    if (!acc) return { success: false, error: 'Unknown role' };
+    return login(acc.email, acc.password);
+  };
+
+  const switchRole = async (newRole) => {
+    return loginWithDemo(newRole);
   };
 
   const logout = () => {
     setToken(null);
-    localStorage.removeItem('pvi_token');
     setUser(null);
-  };
-
-  const switchRole = (newRole) => {
-    localStorage.setItem('pvi_active_role', newRole);
-    setUser((prev) => (prev ? { ...prev, role: newRole } : prev));
+    localStorage.removeItem('pvi_token');
+    localStorage.removeItem('pvi_user');
   };
 
   return (

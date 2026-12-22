@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Users, CheckCircle, Search, Flame, ArrowRight } from 'lucide-react';
+import { Search, Flame } from 'lucide-react';
 
 export function HeroBanner({ searchQuery, setSearchQuery, onOpenCreateModal, onCategorySelect, activeCategory }) {
   const categories = [

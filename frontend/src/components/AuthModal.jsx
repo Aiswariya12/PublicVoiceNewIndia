@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { X, LogIn, UserPlus, User, Mail, Lock, Loader2, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function AuthModal({ isOpen, onClose, showToast }) {
-  const { login, register, switchRole } = useAuth();
+  const { login, register, loginWithDemo } = useAuth();
   const [activeTab, setActiveTab] = useState('login'); // 'login' | 'register'
 
   const [email, setEmail] = useState('');
@@ -51,14 +51,17 @@ export function AuthModal({ isOpen, onClose, showToast }) {
     }
   };
 
-  const handleQuickDemo = (role, demoEmail, demoName) => {
-    setEmail(demoEmail);
-    setPassword('secret123');
-    switchRole(role);
-    localStorage.setItem('pvi_user_email', demoEmail);
-    localStorage.setItem('pvi_user_name', demoName);
-    showToast(`Quick signed in as ${demoName} (${role})`, 'success');
-    onClose();
+  const handleQuickDemo = async (role, demoEmail, demoName) => {
+    setErrorMsg('');
+    setLoading(true);
+    const result = await loginWithDemo(role);
+    setLoading(false);
+    if (result?.success) {
+      showToast(`Signed in as ${result.user?.fullName || demoName} (${role})`, 'success');
+      onClose();
+    } else {
+      setErrorMsg(result?.error || `Could not sign in as ${demoEmail}. Ensure Spring Boot backend is running.`);
+    }
   };
 
   return (
@@ -233,16 +236,16 @@ export function AuthModal({ isOpen, onClose, showToast }) {
           {/* Quick Demo Logins for Instant Testing */}
           <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
             <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider text-center mb-2">
-              1-Click Demo Profiles (For Instant Testing)
+              1-Click Real Backend Accounts (password123)
             </p>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
                 type="button"
                 onClick={() => handleQuickDemo('CITIZEN', 'citizen@newindia.gov.in', 'Aarav Sharma')}
                 className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-center hover:bg-emerald-100 transition-all"
               >
                 <div className="text-[11px] font-bold">Citizen</div>
-                <div className="text-[9px] text-slate-500">Post Issues</div>
+                <div className="text-[9px] text-slate-500">Report</div>
               </button>
 
               <button
@@ -251,7 +254,7 @@ export function AuthModal({ isOpen, onClose, showToast }) {
                 className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-center hover:bg-blue-100 transition-all"
               >
                 <div className="text-[11px] font-bold">Officer</div>
-                <div className="text-[9px] text-slate-500">Update Status</div>
+                <div className="text-[9px] text-slate-500">Resolve</div>
               </button>
 
               <button
@@ -260,7 +263,16 @@ export function AuthModal({ isOpen, onClose, showToast }) {
                 className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-center hover:bg-amber-100 transition-all"
               >
                 <div className="text-[11px] font-bold">Verifier</div>
-                <div className="text-[9px] text-slate-500">Verify Reports</div>
+                <div className="text-[9px] text-slate-500">Verify</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleQuickDemo('COMMUNITY', 'community@newindia.gov.in', 'Green Odisha Volunteers')}
+                className="p-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-center hover:bg-teal-100 transition-all"
+              >
+                <div className="text-[11px] font-bold">Community</div>
+                <div className="text-[9px] text-slate-500">Adopt</div>
               </button>
             </div>
           </div>
