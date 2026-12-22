@@ -84,10 +84,12 @@ export function AuthModal({ isOpen, onClose, showToast }) {
         <div className="p-5 sm:p-6 border-b border-slate-200/70 dark:border-slate-800/80 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl chrome-logo-bezel p-[2px]">
-                <div className="w-full h-full bg-white dark:bg-slate-900 rounded-[9px] flex items-center justify-center font-black text-xs chrome-brand-text">
-                  PV
-                </div>
+              <div className="w-9 h-9 rounded-xl chrome-logo-bezel p-[2px] overflow-hidden shrink-0">
+                <img
+                  src="/logo.png"
+                  alt="PublicVoice NewIndia"
+                  className="w-full h-full object-cover rounded-[9px]"
+                />
               </div>
               <div>
                 <h2 className="text-base font-extrabold tracking-tight leading-tight">Public Voice Portal</h2>

@@ -7,7 +7,6 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { getAllIssuesApi } from './api/issues';
 import { getRecentLiveEventsApi, subscribeLiveStream } from './api/live';
 import { Navbar } from './components/Navbar';
-import { BackendStatusBanner } from './components/BackendStatusBanner';
 import { LocationSelectorBar } from './components/LocationSelectorBar';
 import { StoryHighlights } from './components/StoryHighlights';
 import { StatsSummary } from './components/StatsSummary';
@@ -166,8 +165,6 @@ function CivicPortalContent() {
   return (
     <div className="chrome-app-shell min-h-screen flex flex-col text-slate-900 dark:text-slate-100 transition-colors">
       <div className="relative z-10 flex-1 flex flex-col">
-      <BackendStatusBanner />
-
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
